@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "QQ Whale (Agent Presets + Mode + Panel)",
+    "description": "Turns a QQ alt account into a chat persona inside DeepSeek Harness: two presets (qq-chat for single chats, qq-chat-v2 for group simulation) plus a four-tab control panel. It keeps its own journal and story archive (persisted plugin-side, viewable and exportable), offers a collapsible per-account chat transcript you can export to this machine, decides when to wake up on its own, and can edit its account profile, presence, and QZone moments from the owner DM (off by default). The panel also has an admin-only Account Console with full control."
+  }
+}

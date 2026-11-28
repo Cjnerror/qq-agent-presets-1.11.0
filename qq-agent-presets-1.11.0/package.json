@@ -1,0 +1,66 @@
+{
+  "name": "qq-agent-presets",
+  "displayName": "QQ 小鲸鱼（角色预设 + 模式设置 + 控制面板）",
+  "version": "1.11.0",
+  "description": "把 QQ 小号接进 DeepSeek Harness 当聊天角色：两代 preset（单会话 / 群聊仿真）+ 四分区控制面板。它有自己的日记与经历档案（插件侧永久存档，可查看与导出），有每个 QQ 账号的聊天记录文本框（可收起 / 导出到本机），会自己决定何时醒，也能在管理员私聊里改动账号资料、在线状态、发与管理 QQ 空间说说（账号掌控默认关）；面板里还有一块管理员全权的「账号控制台」。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./mode": "./mode.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./qq-tool-restrict.mjs": "./qq-tool-restrict.mjs",
+    "./qq-self-key.mjs": "./qq-self-key.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md",
+    "client.js",
+    "icon.svg",
+    "index.js",
+    "locale/*.json",
+    "mode.js",
+    "package.json",
+    "presets/*.patch.yml",
+    "qq-mode.patch.yml",
+    "qq-panel.patch.yml",
+    "qq-self-key.mjs",
+    "qq-tool-restrict.mjs",
+    "scripts/quiet-lid.ps1",
+    "scripts/tts-kokoro.cjs",
+    "scripts/tts-sapi.ps1"
+  ],
+  "icon": "./icon.svg",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./qq-panel.patch.yml",
+        "./qq-mode.patch.yml",
+        "./presets/qq-chat.patch.yml",
+        "./presets/qq-chat-v2.patch.yml"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "slots"
+      ],
+      "external": [
+        "react"
+      ]
+    }
+  }
+}
